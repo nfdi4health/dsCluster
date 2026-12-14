@@ -36,7 +36,10 @@ nbclustDS(
 \item{seed}{is an integer number for random start point}
 }
 \value{
-the result of \code{NbClust}: a list with the values of the indices, their critical values, the number of clusters each index proposes and the best partition
+the result of \code{NbClust} without the best partition: a list with the values of the indices
+(\code{All.index}), their critical values where the indices have them (\code{All.CriticalValues}) and the
+number of clusters each index proposes (\code{Best.nc}). The best partition (\code{Best.partition}) is the
+cluster number of every individual and never leaves the server.
 }
 \description{
 This function is similar to the R function 'NBClust' from the NBClust package

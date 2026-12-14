@@ -59,11 +59,12 @@ Cross items out when done instead of deleting them.
 
 ### Open questions (maintainer's decision, found 2026-12-14)
 
-- **`nbclustDS` returns the whole `NbClust` result**, including
+- ~~**`nbclustDS` returned the whole `NbClust` result**~~, including
   `Best.partition`: the cluster number of every individual, from an
-  aggregate function. Proposed: return only `All.index`,
-  `All.CriticalValues` and `Best.nc`. Breaking for anyone reading the
-  partition from `ds.nbclust`.
+  aggregate function. Fixed 2026-12-14 (maintainer's decision): it
+  returns everything except `Best.partition` (`All.index`,
+  `All.CriticalValues`, `Best.nc`). The assignment to clusters stays on
+  the server (`kmeansDS`, `cutreeDS`).
 - **`clusterPlotDS` returns a dendrogram of all individuals** (labels
   always hidden, but one leaf per individual and all merge heights).
   Whether that is acceptable is a disclosure decision.

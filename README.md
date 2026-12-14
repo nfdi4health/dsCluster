@@ -23,7 +23,7 @@ The functions of this package run on the DataSHIELD servers of the studies. Anal
 | `cutreeDS` | assign | `ds.cutree` | cuts a tree into clusters |
 | `kmeansDS` | assign | `ds.kmeans` | k-means clustering |
 | `clusterPlotDS` | aggregate | `ds.clusterPlot` | dendrogram of a tree, without labels |
-| `nbclustDS` | aggregate | `ds.nbclust` | indices for the number of clusters |
+| `nbclustDS` | aggregate | `ds.nbclust` | indices for the number of clusters and the number each index proposes; not the cluster of an individual |
 | `varSelLcmSingleDS1` | assign | `ds.varSelLcm` | model-based clustering of mixed data, one study |
 | `varSelLcmDS1`, `varSelLcmDS3` | aggregate | `ds.varSelLcm` | model-based clustering across studies: summaries per cluster |
 | `varSelLcmDS2`, `varSelLcmDS4` | assign | `ds.varSelLcm` | model-based clustering across studies: the cluster of each observation |
