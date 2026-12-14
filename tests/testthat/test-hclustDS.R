@@ -25,24 +25,11 @@ test_that("hclustDS errors", {
   
 })
 
+test_that("hclustDS refuses objects that are no dissimilarity structure", {
 
+  test_df1 <- data.frame(col1 = c(16,10,14,2,4), col2 = c(3,29,23,15,-8))
 
+  expect_error(hclustDS(diss = "test_df1", method = "ward.D2"), "The server-side object 'test_df1' must be of type dist, but is of type data.frame.", fixed = TRUE)
+  expect_error(hclustDS(diss = "not_there", method = "ward.D2"), "The server-side object 'not_there' does not exist.", fixed = TRUE)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+})

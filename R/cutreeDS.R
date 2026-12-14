@@ -14,7 +14,7 @@
 
 cutreeDS <- function(tree, k = NULL, h = NULL){
   
-  tree <- eval(parse(text=tree), envir = parent.frame())  
+  tree <- internal_loadServersideObject(tree, permitted.classes = c("hclust"))
   
 
   # Cuts the tree

@@ -1,0 +1,117 @@
+# Project: dsClusterAnalysis (to become dsCluster)
+
+## What this repo is
+
+A DataSHIELD server-side package: functions for cluster analysis. Its counterpart is
+`nfdi4health/dsClusterAnalysisClient`. Moved to `nfdi4health` on 2026-12-14.
+
+**Rename (decided 2026-12):** the package becomes `dsCluster` with
+release 2.0.0, a breaking release; the GitHub repository is renamed after
+it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
+
+## How to work here
+
+- **Branches:** work goes into `dev` through pull requests from feature
+  branches; `main` only gets releases, through a `dev` -> `main` pull
+  request (`release-trigger.yml` checks, merges and starts
+  `release-publish.yml`). Commits follow Conventional Commits
+  (`commitlint.yml`): they decide the version.
+- **Claude Code sessions** name every branch `agent-suggest/<type>/<topic>`
+  (type as in the commit messages: `fix`, `feat`, `ci`, `docs`, ...) and
+  open one pull request per branch into `dev`, never stacked on another
+  branch. `cleanup-suggestion-branch.yml` deletes these branches once
+  their pull request is closed.
+- **Breaking changes:** before any commit that marks a breaking change
+  (`type!:` or a `BREAKING CHANGE:` footer), and before any change that
+  would break callers or users without such a marker, ask the maintainer
+  first: what breaks (inputs, arguments, file formats, behaviour), for
+  whom, and whether a non-breaking way exists.
+- **Workflows** in `.github/workflows/` are short callers of
+  `nfdi4health/datashield-workflows@v1`; read the workflow there instead
+  of guessing what an input does. Issue triage runs on the API (the
+  repository's Anthropic service account); the implementer runs in a
+  private runner repository; the roxygen and test bots are not set up
+  yet (decided 2026-12-14: later).
+- **Releases** are dry runs (`release-publish.yml`: `dry-run: true`) until
+  the first real one, 2.0.0.
+
+## To do
+
+Cross items out when done instead of deleting them.
+
+### 1. ~~R CMD check green on `dev`~~ (done 2026-12-14)
+
+- ~~`DESCRIPTION`: `Authors@R`~~ (the maintainer as `aut`, `cre`).
+- ~~`DESCRIPTION`: the `Remotes` pins removed~~, and `remotes`, `Matrix`
+  and `clusterSim` from `Imports` (nothing used them).
+- ~~**Objects by name**~~: every `eval(parse(text = x))` is replaced by
+  `internal_loadServersideObject()` (`R/internal_loadServersideObject.R`),
+  which does what dsBase 7.0's internal `.loadServersideObject()` does:
+  `get()` in the calling environment, a clear error when the object is
+  missing or NULL, `"D$var"` split on `$` and the column taken with `[[`,
+  plus a check of the permitted classes. **Use it for every object a
+  function receives by name; never `eval(parse())`.** Helpers that aren't
+  exported are named `internal_...()`, one function per file.
+- Fixed on the way: `nbclustDS` passed the name of `diss` on as text
+  instead of the object; the `varSelLcm` functions failed for a data set
+  with exactly one factor; `varSelLcmDS2` no longer writes the other
+  studies' simulated data into its environment with `assign()`.
+
+### Open questions (maintainer's decision, found 2026-12-14)
+
+- ~~**`nbclustDS` returned the whole `NbClust` result**~~, including
+  `Best.partition`: the cluster number of every individual, from an
+  aggregate function. Fixed 2026-12-14 (maintainer's decision): it
+  returns everything except `Best.partition` (`All.index`,
+  `All.CriticalValues`, `Best.nc`). The assignment to clusters stays on
+  the server (`kmeansDS`, `cutreeDS`).
+- **`clusterPlotDS` returns a dendrogram of all individuals** (labels
+  always hidden, but one leaf per individual and all merge heights).
+  Whether that is acceptable is a disclosure decision.
+- **`varSelLcm` functions:** factor levels must be numbers (the level
+  names go through `as.numeric()`), and a data set needs at least one
+  numeric variable and one factor. Either lift the limits or check for
+  them with a clear message.
+- **Tests:** the functions are tested directly; there is no test through
+  DSLite with the client package yet (that is in the client package).
+
+### 2. Release 2.0.0
+
+- **Tag first:** the existing tags carry a `v` (`v1.0.0`), the shared
+  release setup uses tags without it. Without a tag `1.0.1` on `main`,
+  semantic-release would start counting from scratch.
+- The breaking pull request: rename the package to `dsCluster`
+  (`DESCRIPTION`, `NAMESPACE`, `.Rproj`, README, tests), with the function
+  names kept, and set `dry-run: false` in
+  `release-publish.yml`. Ask the maintainer before it (breaking).
+- The server package is released before the client package.
+- Afterwards the repository is renamed to `dsCluster` (maintainer), and
+  the README (badges, install lines) and the `server:` / owner references
+  follow. The entry in the DataSHIELD package catalogue is the
+  maintainer's.
+
+### 3. CRAN (a candidate, maintainer 2026-12-14; no date)
+
+In place since 2026-12-14, so they have run many times before a first
+submission:
+
+- `release-trigger.yml`: the job `cran-waiting-time` (`cran-wait-check.yml`).
+  It passes while the package isn't on CRAN; afterwards a release needs 60
+  days since the last submission, or the label `cran-hotfix` on the pull
+  request. On `main` it is a required check (repo-governance's
+  `protect-main-cran`): keep the job's name.
+- `release-publish.yml`: the job `cran` (`cran-submit.yml`) after each
+  release, as a dry run: it builds the package and shows what would be
+  sent, sends nothing and sets no tag.
+
+Before a real submission:
+
+- **Checked on ubuntu only** (a server package runs on the studies' Linux
+  servers). CRAN checks on Windows and macOS too, and with R-devel: widen
+  `r-cmd-check.yml` and the check in `release-trigger.yml` (`os-list`,
+  `r-version-list`, `as-cran: true`) and get them green first.
+- **`cran-comments.md`** has placeholders for the check results and test
+  environments: fill them in from the release check, and check Windows
+  with win-builder (`devtools::check_win_devel()`).
+- Then `dry-run: false` for the `cran` job in `release-publish.yml`, and
+  the maintainer confirms CRAN's email after each submission.

@@ -28,3 +28,19 @@ test_that("clusterPlotDS errors", {
 
 })
 
+test_that("clusterPlotDS returns a plot without labels and refuses objects that are no tree", {
+
+  test_df1 <- data.frame(col1 = c(16,10,14,2,41,1,0,1,8,7), col2 = c(3,29,23,15,-8,16,10,14,-20,11))
+
+  res1 <- distDS(df.name = "test_df1", method = "euclidean")
+  clust1 <- hclustDS(diss = "res1", method = "ward.D2")
+
+  # labels are never drawn, whatever the client asks for
+  result1 <- clusterPlotDS(tree = "clust1", k = 2, h = NULL, k_colors = NULL, palette = NULL, show_labels = TRUE, color_labels_by_k = FALSE)
+
+  expect_s3_class(result1, "ggplot")
+  expect_false(any(vapply(result1$layers, function(l) inherits(l$geom, "GeomText"), logical(1))))
+  expect_error(clusterPlotDS(tree = "res1", k = 2, h = NULL, k_colors = NULL, palette = NULL, show_labels = FALSE, color_labels_by_k = FALSE),
+               "The server-side object 'res1' must be of type hclust, but is of type dist.", fixed = TRUE)
+
+})

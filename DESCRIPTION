@@ -1,7 +1,7 @@
 Package: dsClusterAnalysis
 Type: Package
-Maintainer: <Florian.Schwarz@dife.de>
-Author: <Florian.Schwarz@dife.de>
+Authors@R: 
+    person("Florian", "Schwarz", email = "Florian.Schwarz@dife.de", role = c("aut", "cre"))
 Version: 1.0.1
 License: GPL-3
 Title: DataSHIELD server side functions for the dsClusterAnalysis package
@@ -10,15 +10,12 @@ Depends:
   R(>= 4.1.0)
 Options: datashield.privacyLevel=5
 Imports:
-  remotes,
   factoextra(>= 1.0.7),
   NbClust(>= 3.0),
-  Matrix,
   VarSelLCM,
   dplyr(>= 1.1.1),
   tidyr,
   truncnorm,
-  clusterSim,
   stringr,
   dsBase
 AggregateMethods:
@@ -34,12 +31,11 @@ AssignMethods:
   varSelLcmDS2,
   varSelLcmDS4,
   varSelLcmSingleDS1
-RoxygenNote: 7.3.2
 Encoding: UTF-8
 Suggests: 
     rmarkdown,
     knitr,
     testthat (>= 3.0.0),
     cluster
-Remotes: cran/Matrix@1.6-5, datashield/dsBase@6.3.0
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

@@ -14,7 +14,7 @@
 
 distDS <- function(df.name, method){
   
-  df.name <- eval(parse(text=df.name), envir = parent.frame())  
+  df.name <- internal_loadServersideObject(df.name, permitted.classes = c("data.frame", "matrix"))
   
    
   # Computes the distance matrix

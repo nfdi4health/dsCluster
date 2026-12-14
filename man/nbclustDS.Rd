@@ -19,7 +19,7 @@ nbclustDS(
 \arguments{
 \item{df.name}{is a string character of the data set and can be either a matrix or data frame}
 
-\item{diss}{is a dissimilarity structure which will be calculated according to the distance method}
+\item{diss}{is a string character with the name of a dissimilarity structure (type 'dist') on the server-side, or NULL if the dissimilarity is to be calculated with the \code{distance} method}
 
 \item{distance}{specifies the method for the distance matrix calculation and can be either 'euclidean', 'maximum', 'manhattan', 'canberra', 'binary' or 'minkowski'}
 
@@ -36,7 +36,10 @@ nbclustDS(
 \item{seed}{is an integer number for random start point}
 }
 \value{
-a ggplot2 image suggesting optimal number of clusters
+the result of \code{NbClust} without the best partition: a list with the values of the indices
+(\code{All.index}), their critical values where the indices have them (\code{All.CriticalValues}) and the
+number of clusters each index proposes (\code{Best.nc}). The best partition (\code{Best.partition}) is the
+cluster number of every individual and never leaves the server.
 }
 \description{
 This function is similar to the R function 'NBClust' from the NBClust package

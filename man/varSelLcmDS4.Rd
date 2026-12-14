@@ -2,7 +2,7 @@
 % Please edit documentation in R/varSelLcmDS4.R
 \name{varSelLcmDS4}
 \alias{varSelLcmDS4}
-\title{Needs editing}
+\title{Renumbers the clusters of one study to the common numbering}
 \usage{
 varSelLcmDS4(
   num.clust,
@@ -11,15 +11,21 @@ varSelLcmDS4(
 )
 }
 \arguments{
-\item{num.clust}{specifies the number of clusters for the computation}
+\item{num.clust}{the number of clusters}
 
-\item{final_match_char}{needs editing}
+\item{final_match_char}{the study's cluster numbers and the common cluster numbers they are matched to, as one comma-separated character string}
 
-\item{final_colnames_char}{needs editing}
+\item{final_colnames_char}{the column names of that matching table, as one comma-separated character string}
+}
+\value{
+a vector with the common cluster number of each observation.
 }
 \description{
-Needs editing
+Fourth step of \code{ds.varSelLcm} with several studies: replaces the study's own cluster numbers by the numbers the client-side function matched across the studies.
 }
 \details{
-Needs editing
+With several studies, \code{ds.varSelLcm} runs four steps: \code{varSelLcmDS1} clusters each study on its own and returns a summary per cluster; \code{varSelLcmDS2} clusters each study again, together with data simulated from the other studies' summaries, so that the studies find comparable clusters; \code{varSelLcmDS3} returns the summary of these final clusters; and \code{varSelLcmDS4} renumbers the clusters to the numbering the client-side function matched across the studies. The function reads the server-side object \code{cluster_pre} that \code{varSelLcmDS2} created. The result is assigned to the server-side under the name given as \code{newobj} in \code{ds.varSelLcm}.
+}
+\author{
+Florian Schwarz for the German Institute of Human Nutrition
 }
