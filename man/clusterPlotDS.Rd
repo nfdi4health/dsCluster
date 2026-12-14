@@ -15,7 +15,7 @@ clusterPlotDS(
 )
 }
 \arguments{
-\item{tree}{is a string character of the data set}
+\item{tree}{is a string character specifying the name of the hclust object}
 
 \item{k}{specifies the number of clusters in which the tree should be cut}
 
@@ -30,14 +30,13 @@ clusterPlotDS(
 \item{color_labels_by_k}{is a logical value which colors the branches by group when k is not NULL}
 }
 \value{
-the object specified by the \code{newobj} argument of \code{ds.kmeans} or default name \code{kmeans.newobj}
+a ggplot2 object with the dendrogram, without labels
 }
 \description{
 This function is similar to the R function 'fviz_dend' from the factoextra package
 }
 \details{
 The function computes the dendrogram without any labels to prevent any disclosures.
-The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{kmeans.newobj} by default.
 }
 \author{
 Florian Schwarz for the German Institute of Human Nutrition

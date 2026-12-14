@@ -23,7 +23,7 @@
 kmeansDS <- function(df.name, clusters, iter.max, nstart, algorithm, trace = FALSE, seed){
 
 
-  df.name <- eval(parse(text=df.name), envir = parent.frame())  
+  df.name <- internal_loadServersideObject(df.name, permitted.classes = c("data.frame", "matrix"))
   
   
  # check for NA objects

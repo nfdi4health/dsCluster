@@ -1,23 +1,23 @@
 #'
-#' @title Needs editing
-#' @description Needs editing
-#' @details Needs editing
-#' @param df is a string character of the data set
+#' @title Summarises the final clusters of one study
+#' @description Third step of \code{ds.varSelLcm} with several studies: returns a summary of each cluster found by \code{varSelLcmDS2}, and the fit of the model.
+#' @details With several studies, \code{ds.varSelLcm} runs four steps: \code{varSelLcmDS1} clusters each study on its own and returns a summary per cluster; \code{varSelLcmDS2} clusters each study again, together with data simulated from the other studies' summaries, so that the studies find comparable clusters; \code{varSelLcmDS3} returns the summary of these final clusters; and \code{varSelLcmDS4} renumbers the clusters to the numbering the client-side function matched across the studies. The function reads the server-side object \code{cluster_pre} that \code{varSelLcmDS2} created. The function stops if a cluster, or a level of a factor within a cluster, has between 1 and \code{nfilter.tab} - 1 observations.
+#' @param df a character string with the name of the data frame. Continuous variables must be numeric, count variables integer and categorical variables factors. The levels of the factors must be numbers (e.g. 0 and 1).
+#' @return a list of seven: (1) a data frame with one row per cluster: the mean (\code{Mean_X_<variable>}) of every numeric variable and, for every level of every factor, the share of the cluster's observations with that level (\code{CAT_X_<variable>_X_<level>}; observations with a missing value are spread over the levels in proportion); (2) the names of the variables the model found irrelevant for the clustering; (3) the discriminative power of each variable; (4) the log-likelihood, (5) AIC, (6) BIC and (7) ICL of the model.
+#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import VarSelLCM
 #' @import dplyr
-#' @import truncnorm
-#' @import clusterSim
 #' @import dsBase
 #' @export
-#' 
-
+#'
 
 varSelLcmDS3 <- function(df){
   
-  df <- eval(parse(text=df), envir = parent.frame())  
+  df <- internal_loadServersideObject(df, permitted.classes = c("data.frame"))
   
-  cluster_pre <- eval(parse(text="cluster_pre"), envir = parent.frame())[[1]]
-  FinalResults <- eval(parse(text="cluster_pre"), envir = parent.frame())[[2]]
+  cluster_pre_obj <- internal_loadServersideObject("cluster_pre")
+  cluster_pre <- cluster_pre_obj[[1]]
+  FinalResults <- cluster_pre_obj[[2]]
   
   results_values_final <- cluster_pre
   results_values <- results_values_final[1:nrow(df)]
@@ -32,8 +32,8 @@ varSelLcmDS3 <- function(df){
   
   initialResults_Mean <- modelResults %>%
     group_by(results_values) %>%
-    mutate(across(-any_of(colnames(df[ ,categories])), as.numeric)) %>%
-    summarise(across(-any_of(colnames(df[ ,categories])), ~mean(.x, na.rm = TRUE))) %>%
+    mutate(across(-any_of(colnames(df[ , categories, drop = FALSE])), as.numeric)) %>%
+    summarise(across(-any_of(colnames(df[ , categories, drop = FALSE])), ~mean(.x, na.rm = TRUE))) %>%
     rename_with(~ paste0("Mean_X_", .), -results_values)
   
   
@@ -51,7 +51,7 @@ varSelLcmDS3 <- function(df){
   # stop("after init")
   
   
-  cols <- colnames(df[, categories])
+  cols <- colnames(df[, categories, drop = FALSE])
   cols_levels <- list()
   
   for (i in seq_along(cols)){
@@ -76,7 +76,7 @@ varSelLcmDS3 <- function(df){
   #### using smart round to account for NAs in dataset for factor lengths below
   smart.round <- function(x) {
     y <- floor(x)
-    indices <- tail(order(x-y), round(sum(x)) - sum(y))
+    indices <- utils::tail(order(x-y), round(sum(x)) - sum(y))
     y[indices] <- y[indices] + 1
     y
   }

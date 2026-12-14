@@ -39,20 +39,41 @@ it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
 
 Cross items out when done instead of deleting them.
 
-### 1. R CMD check green on `dev`
+### 1. ~~R CMD check green on `dev`~~ (done 2026-12-14)
 
-- `DESCRIPTION`: `Authors@R` with names and roles instead of the
-  e-mail-only `Author` / `Maintainer`.
-- `DESCRIPTION`: remove the `Remotes` pins (`cran/Matrix@1.6-5`,
-  `datashield/dsBase@6.3.0`; dsBase is on CRAN), and `remotes` from
-  `Imports` if nothing uses it.
-- **Objects by name** (`eval(parse(text = x))`, 14 uses in 11 files): replace with a small
-  internal helper that does what dsBase 7.0's `.loadServersideObject()`
-  does (`get()` in the calling environment, a clear error when the object
-  is missing or NULL, `"D$var"` split on `$` and the column taken with
-  `[[`). That helper is internal to dsBase, so the package needs its own
-  copy. Background: dsBase's `v7.0-dev` went from 225 to 65 uses this way
-  (scan of 2026-12-14); a bare `get()` fails on `"D$var"`.
+- ~~`DESCRIPTION`: `Authors@R`~~ (the maintainer as `aut`, `cre`).
+- ~~`DESCRIPTION`: the `Remotes` pins removed~~, and `remotes`, `Matrix`
+  and `clusterSim` from `Imports` (nothing used them).
+- ~~**Objects by name**~~: every `eval(parse(text = x))` is replaced by
+  `internal_loadServersideObject()` (`R/internal_loadServersideObject.R`),
+  which does what dsBase 7.0's internal `.loadServersideObject()` does:
+  `get()` in the calling environment, a clear error when the object is
+  missing or NULL, `"D$var"` split on `$` and the column taken with `[[`,
+  plus a check of the permitted classes. **Use it for every object a
+  function receives by name; never `eval(parse())`.** Helpers that aren't
+  exported are named `internal_...()`, one function per file.
+- Fixed on the way: `nbclustDS` passed the name of `diss` on as text
+  instead of the object; the `varSelLcm` functions failed for a data set
+  with exactly one factor; `varSelLcmDS2` no longer writes the other
+  studies' simulated data into its environment with `assign()`.
+
+### Open questions (maintainer's decision, found 2026-12-14)
+
+- ~~**`nbclustDS` returned the whole `NbClust` result**~~, including
+  `Best.partition`: the cluster number of every individual, from an
+  aggregate function. Fixed 2026-12-14 (maintainer's decision): it
+  returns everything except `Best.partition` (`All.index`,
+  `All.CriticalValues`, `Best.nc`). The assignment to clusters stays on
+  the server (`kmeansDS`, `cutreeDS`).
+- **`clusterPlotDS` returns a dendrogram of all individuals** (labels
+  always hidden, but one leaf per individual and all merge heights).
+  Whether that is acceptable is a disclosure decision.
+- **`varSelLcm` functions:** factor levels must be numbers (the level
+  names go through `as.numeric()`), and a data set needs at least one
+  numeric variable and one factor. Either lift the limits or check for
+  them with a clear message.
+- **Tests:** the functions are tested directly; there is no test through
+  DSLite with the client package yet (that is in the client package).
 
 ### 2. Release 2.0.0
 

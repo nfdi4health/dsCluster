@@ -1,22 +1,24 @@
 #'
-#' @title Needs editing
-#' @description Needs editing
-#' @details Needs editing
-#' @param df is a string character of the data set
-#' @param num.clust specifies the number of clusters for the computation 
-#' @param vbleSelec specifies the max. number of iterations allowed
-#' @param crit.varsel relates to the number of random sets if clusters is a number and not a set of initial cluster centers
-#' @param initModel refers to the algorithm of calculating the kmeans and can be either 'Hartigan-Wong', 'Lloyd', 'Forgy' or 'MacQueen' 
-#' @param nbcores is the name of the new object which is created with this function
-#' @param nbSmall is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm
-#' @param iterSmall is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm
-#' @param nbKeep is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm
-#' @param iterKeep is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm
-#' @param tolKeep represents the number at which point two successive models are defined to be converged; default is 1e-7
-#' @param num.iterations the number of iterations for finding SLMA clusters in each respective datasource
-#' @param initialRun_char_vect needs editing
-#' @param colnames_char_vect needs editing
-#' @param entries_per_study needs editing
+#' @title Model-based clustering of one study together with simulated data of the other studies
+#' @description Second step of \code{ds.varSelLcm} with several studies: clusters the study's data again with \code{VarSelCluster} from the VarSelLCM package, after adding data simulated from the cluster summaries of the other studies.
+#' @details With several studies, \code{ds.varSelLcm} runs four steps: \code{varSelLcmDS1} clusters each study on its own and returns a summary per cluster; \code{varSelLcmDS2} clusters each study again, together with data simulated from the other studies' summaries, so that the studies find comparable clusters; \code{varSelLcmDS3} returns the summary of these final clusters; and \code{varSelLcmDS4} renumbers the clusters to the numbering the client-side function matched across the studies. The summary that belongs to the study itself is recognised by its means and left out. For every cluster of every other study, numeric variables are drawn from a normal distribution with the cluster's mean and standard deviation, truncated at two standard deviations around the mean and at zero, and factors are filled with the cluster's level counts in random order. This is repeated \code{num.iterations} times; all simulated rows are added to the study's own data before the clustering. The result is assigned to the server-side as \code{cluster_pre} by \code{ds.varSelLcm}; nothing is returned to the client.
+#' @param df a character string with the name of the data frame. Continuous variables must be numeric, count variables integer and categorical variables factors. The levels of the factors must be numbers (e.g. 0 and 1).
+#' @param num.clust the number of clusters
+#' @param vbleSelec logical: whether variables are selected, i.e. whether the model may treat some variables as irrelevant for the clustering
+#' @param crit.varsel the information criterion for the model selection: 'AIC', 'BIC' or 'MICL' with variable selection, 'AIC', 'BIC' or 'ICL' without
+#' @param initModel the number of initialisations of the algorithm that maximises the MICL criterion (only used with \code{crit.varsel = 'MICL'})
+#' @param nbcores the number of cores the algorithm uses
+#' @param nbSmall the number of small EM algorithms run for the maximum likelihood inference
+#' @param iterSmall the number of iterations of each small EM algorithm
+#' @param nbKeep the number of chains kept for the final EM algorithm
+#' @param iterKeep the maximum number of iterations of each EM algorithm
+#' @param tolKeep the difference between two successive iterations of the EM algorithm below which it stops
+#' @param num.iterations how many times the data of the other studies are simulated and added to the study's own data before the final clustering
+#' @param initialRun_char_vect the cluster summaries of all studies from \code{varSelLcmDS1}, as one comma-separated character string (study by study, column by column)
+#' @param colnames_char_vect the column names of those cluster summaries, as one comma-separated character string
+#' @param entries_per_study the number of variables times the number of clusters; currently not used
+#' @return a list of two: the cluster numbers of the study's own observations, and the fitted model.
+#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import VarSelLCM
 #' @import dplyr
 #' @import truncnorm
@@ -24,12 +26,11 @@
 #' @importFrom tidyr pivot_wider
 #' @importFrom tidyr pivot_longer
 #' @export
-#' 
-
+#'
 
 varSelLcmDS2 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcores, nbSmall, iterSmall, nbKeep, iterKeep, tolKeep, num.iterations, initialRun_char_vect, colnames_char_vect, entries_per_study){
   
-  df <- eval(parse(text=df), envir = parent.frame())  
+  df <- internal_loadServersideObject(df, permitted.classes = c("data.frame"))
   
   
   pre_information_vector <- as.numeric(unlist(strsplit(initialRun_char_vect, split = ",")))
@@ -40,6 +41,7 @@ varSelLcmDS2 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcor
   df_cells <- length(pre_information_colnames) * num.clust
   
   #### Analyse which of the summary tables is equal to the study sites df, in order for it to be excluded
+  other_study_data <- list()
   for (a in seq_along(1:analysed_studies)){
     
     information_study <- as.data.frame(matrix(data = pre_information_vector[(1 + (a - 1)* df_cells):(df_cells* a)], nrow = num.clust))
@@ -87,9 +89,9 @@ varSelLcmDS2 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcor
       mutate(sweep(across(everything()), 2, as.numeric(t(categ$expression)), "*")) %>%
       select(starts_with(variable_cat)) %>%
       pivot_longer(cols = everything()) %>%
-      mutate(name = sub("_X_.*", "", name)) %>%
-      group_by(name) %>%
-      summarise(value = sum(value, na.rm = FALSE)) %>%
+      mutate(name = sub("_X_.*", "", .data$name)) %>%
+      group_by(.data$name) %>%
+      summarise(value = sum(.data$value, na.rm = FALSE)) %>%
       pivot_wider() %>%
       mutate(across(everything(), ~.x / sum(information_study$Observations)))
     
@@ -133,7 +135,7 @@ varSelLcmDS2 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcor
       
     } else {
       
-      assign(paste0("StudyDataCreatedForClusteringObj", a), information_study)
+      other_study_data[[length(other_study_data) + 1]] <- information_study
       
     }
     
@@ -141,7 +143,7 @@ varSelLcmDS2 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcor
   
   
   
-  list_other_study_data <- objects(pattern = "StudyDataCreatedForClusteringObj")
+
   
   
   assignments <- list()
@@ -154,9 +156,9 @@ varSelLcmDS2 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcor
     
     
     extension_dfs <- list()
-    for (qqq in 1:length(list_other_study_data)){
+    for (qqq in seq_along(other_study_data)){
       
-      data_structure <- eval(parse(text=list_other_study_data[qqq]))  
+      data_structure <- other_study_data[[qqq]]
       
       zzz <- list()
       data_extension <- df[1:sum(data_structure$Observations),]
