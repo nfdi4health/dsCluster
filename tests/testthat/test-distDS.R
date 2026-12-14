@@ -56,5 +56,11 @@ test_that("distDS errors", {
 
 })
 
+test_that("distDS refuses objects that are no data set", {
 
+  vec1 <- c(16,10,14,2,4)
 
+  expect_error(distDS(df.name = "vec1", method = "euclidean"), "must be of type data.frame or matrix", fixed = TRUE)
+  expect_error(distDS(df.name = "not_there", method = "euclidean"), "The server-side object 'not_there' does not exist.", fixed = TRUE)
+
+})

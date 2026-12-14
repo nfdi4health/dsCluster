@@ -2,7 +2,7 @@
 % Please edit documentation in R/varSelLcmDS1.R
 \name{varSelLcmDS1}
 \alias{varSelLcmDS1}
-\title{Needs editing}
+\title{Model-based clustering of one study, summarised per cluster}
 \usage{
 varSelLcmDS1(
   df,
@@ -19,31 +19,37 @@ varSelLcmDS1(
 )
 }
 \arguments{
-\item{df}{is a string character of the data set}
+\item{df}{a character string with the name of the data frame. Continuous variables must be numeric, count variables integer and categorical variables factors. The levels of the factors must be numbers (e.g. 0 and 1).}
 
-\item{num.clust}{specifies the number of clusters for the computation}
+\item{num.clust}{the number of clusters}
 
-\item{vbleSelec}{specifies the max. number of iterations allowed}
+\item{vbleSelec}{logical: whether variables are selected, i.e. whether the model may treat some variables as irrelevant for the clustering}
 
-\item{crit.varsel}{relates to the number of random sets if clusters is a number and not a set of initial cluster centers}
+\item{crit.varsel}{the information criterion for the model selection: 'AIC', 'BIC' or 'MICL' with variable selection, 'AIC', 'BIC' or 'ICL' without}
 
-\item{initModel}{refers to the algorithm of calculating the kmeans and can be either 'Hartigan-Wong', 'Lloyd', 'Forgy' or 'MacQueen'}
+\item{initModel}{the number of initialisations of the algorithm that maximises the MICL criterion (only used with \code{crit.varsel = 'MICL'})}
 
-\item{nbcores}{is the name of the new object which is created with this function}
+\item{nbcores}{the number of cores the algorithm uses}
 
-\item{nbSmall}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{nbSmall}{the number of small EM algorithms run for the maximum likelihood inference}
 
-\item{iterSmall}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{iterSmall}{the number of iterations of each small EM algorithm}
 
-\item{nbKeep}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{nbKeep}{the number of chains kept for the final EM algorithm}
 
-\item{iterKeep}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{iterKeep}{the maximum number of iterations of each EM algorithm}
 
-\item{tolKeep}{represents the number at which point two successive models are defined to be converged; default is 1e-7}
+\item{tolKeep}{the difference between two successive iterations of the EM algorithm below which it stops}
+}
+\value{
+a data frame with one row per cluster: per cluster: the mean (\code{Mean_X_<variable>}) of every numeric variable and its standard deviation (\code{SD_X_<variable>}), the number of observations (\code{Observations}) and, for every level of every factor, the number of observations with that level (\code{CAT_X_<variable>_X_<level>}; observations with a missing value are spread over the levels in proportion).
 }
 \description{
-Needs editing
+First step of \code{ds.varSelLcm} with several studies: clusters the study's data with \code{VarSelCluster} from the VarSelLCM package and returns a summary of each cluster.
 }
 \details{
-Needs editing
+With several studies, \code{ds.varSelLcm} runs four steps: \code{varSelLcmDS1} clusters each study on its own and returns a summary per cluster; \code{varSelLcmDS2} clusters each study again, together with data simulated from the other studies' summaries, so that the studies find comparable clusters; \code{varSelLcmDS3} returns the summary of these final clusters; and \code{varSelLcmDS4} renumbers the clusters to the numbering the client-side function matched across the studies. The function stops if a cluster, or a level of a factor within a cluster, has between 1 and \code{nfilter.tab} - 1 observations.
+}
+\author{
+Florian Schwarz for the German Institute of Human Nutrition
 }

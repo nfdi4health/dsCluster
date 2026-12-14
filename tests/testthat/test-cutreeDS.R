@@ -24,40 +24,15 @@ test_that("cutreeDS errors", {
 
 })
 
+test_that("cutreeDS cuts at a height and refuses objects that are no tree", {
 
+  test_df1 <- data.frame(col1 = c(16,10,14,2,4), col2 = c(3,29,23,15,-8), col3 = c(-1,17,49,39,14), col4 = c(1,1,1,0,1))
 
+  res1 <- distDS(df.name = "test_df1", method = "euclidean")
+  clust1 <- hclustDS(diss = "res1", method = "ward.D2")
 
+  expect_equal(cutreeDS(tree = "clust1", k = NULL, h = 30), stats::cutree(clust1, h = 30))
+  expect_error(cutreeDS(tree = "res1", 2), "The server-side object 'res1' must be of type hclust, but is of type dist.", fixed = TRUE)
+  expect_error(cutreeDS(tree = "not_there", 2), "The server-side object 'not_there' does not exist.", fixed = TRUE)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+})

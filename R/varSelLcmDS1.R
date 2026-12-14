@@ -1,28 +1,29 @@
 #'
-#' @title Needs editing
-#' @description Needs editing
-#' @details Needs editing
-#' @param df is a string character of the data set
-#' @param num.clust specifies the number of clusters for the computation 
-#' @param vbleSelec specifies the max. number of iterations allowed
-#' @param crit.varsel relates to the number of random sets if clusters is a number and not a set of initial cluster centers
-#' @param initModel refers to the algorithm of calculating the kmeans and can be either 'Hartigan-Wong', 'Lloyd', 'Forgy' or 'MacQueen' 
-#' @param nbcores is the name of the new object which is created with this function
-#' @param nbSmall is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm
-#' @param iterSmall is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm
-#' @param nbKeep is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm
-#' @param iterKeep is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm
-#' @param tolKeep represents the number at which point two successive models are defined to be converged; default is 1e-7
+#' @title Model-based clustering of one study, summarised per cluster
+#' @description First step of \code{ds.varSelLcm} with several studies: clusters the study's data with \code{VarSelCluster} from the VarSelLCM package and returns a summary of each cluster.
+#' @details With several studies, \code{ds.varSelLcm} runs four steps: \code{varSelLcmDS1} clusters each study on its own and returns a summary per cluster; \code{varSelLcmDS2} clusters each study again, together with data simulated from the other studies' summaries, so that the studies find comparable clusters; \code{varSelLcmDS3} returns the summary of these final clusters; and \code{varSelLcmDS4} renumbers the clusters to the numbering the client-side function matched across the studies. The function stops if a cluster, or a level of a factor within a cluster, has between 1 and \code{nfilter.tab} - 1 observations.
+#' @param df a character string with the name of the data frame. Continuous variables must be numeric, count variables integer and categorical variables factors. The levels of the factors must be numbers (e.g. 0 and 1).
+#' @param num.clust the number of clusters
+#' @param vbleSelec logical: whether variables are selected, i.e. whether the model may treat some variables as irrelevant for the clustering
+#' @param crit.varsel the information criterion for the model selection: 'AIC', 'BIC' or 'MICL' with variable selection, 'AIC', 'BIC' or 'ICL' without
+#' @param initModel the number of initialisations of the algorithm that maximises the MICL criterion (only used with \code{crit.varsel = 'MICL'})
+#' @param nbcores the number of cores the algorithm uses
+#' @param nbSmall the number of small EM algorithms run for the maximum likelihood inference
+#' @param iterSmall the number of iterations of each small EM algorithm
+#' @param nbKeep the number of chains kept for the final EM algorithm
+#' @param iterKeep the maximum number of iterations of each EM algorithm
+#' @param tolKeep the difference between two successive iterations of the EM algorithm below which it stops
+#' @return a data frame with one row per cluster: per cluster: the mean (\code{Mean_X_<variable>}) of every numeric variable and its standard deviation (\code{SD_X_<variable>}), the number of observations (\code{Observations}) and, for every level of every factor, the number of observations with that level (\code{CAT_X_<variable>_X_<level>}; observations with a missing value are spread over the levels in proportion).
+#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import VarSelLCM
 #' @import dplyr
 #' @import dsBase
 #' @export
-#' 
-
+#'
 
 varSelLcmDS1 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcores, nbSmall, iterSmall, nbKeep, iterKeep, tolKeep){
   
-  df <- eval(parse(text=df), envir = parent.frame())  
+  df <- internal_loadServersideObject(df, permitted.classes = c("data.frame"))
   
   
   # Cuts the tree
@@ -45,15 +46,15 @@ varSelLcmDS1 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcor
   
   initialResults_Mean <- modelResults %>%
     group_by(results_values) %>%
-    mutate(across(-any_of(colnames(df[ ,categories])), as.numeric)) %>%
-    summarise(across(-any_of(colnames(df[ ,categories])), ~mean(.x, na.rm = TRUE))) %>%
+    mutate(across(-any_of(colnames(df[ , categories, drop = FALSE])), as.numeric)) %>%
+    summarise(across(-any_of(colnames(df[ , categories, drop = FALSE])), ~mean(.x, na.rm = TRUE))) %>%
     rename_with(~ paste0("Mean_X_", .), -results_values)
   
   
   initialResults_SD <- modelResults %>%
     group_by(results_values) %>%
-    mutate(across(-any_of(colnames(df[ ,categories])), as.numeric)) %>%
-    summarise(across(-any_of(colnames(df[ ,categories])), ~sd(.x, na.rm = TRUE))) %>%
+    mutate(across(-any_of(colnames(df[ , categories, drop = FALSE])), as.numeric)) %>%
+    summarise(across(-any_of(colnames(df[ , categories, drop = FALSE])), ~stats::sd(.x, na.rm = TRUE))) %>%
     rename_with(~ paste0("SD_X_", .), -results_values)
   
   
@@ -66,7 +67,7 @@ varSelLcmDS1 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcor
   
   initialResults <- data.frame(initialResults_Mean, initialResults_SD, observations_clusters)
   
-  cols <- colnames(df[, categories])
+  cols <- colnames(df[, categories, drop = FALSE])
   cols_levels <- list()
   
   for (i in seq_along(cols)){
@@ -91,7 +92,7 @@ varSelLcmDS1 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcor
   #### using smart round to account for NAs in dataset for factor lengths below
   smart.round <- function(x) {
     y <- floor(x)
-    indices <- tail(order(x-y), round(sum(x)) - sum(y))
+    indices <- utils::tail(order(x-y), round(sum(x)) - sum(y))
     y[indices] <- y[indices] + 1
     y
   }

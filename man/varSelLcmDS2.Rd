@@ -2,7 +2,7 @@
 % Please edit documentation in R/varSelLcmDS2.R
 \name{varSelLcmDS2}
 \alias{varSelLcmDS2}
-\title{Needs editing}
+\title{Model-based clustering of one study together with simulated data of the other studies}
 \usage{
 varSelLcmDS2(
   df,
@@ -23,39 +23,45 @@ varSelLcmDS2(
 )
 }
 \arguments{
-\item{df}{is a string character of the data set}
+\item{df}{a character string with the name of the data frame. Continuous variables must be numeric, count variables integer and categorical variables factors. The levels of the factors must be numbers (e.g. 0 and 1).}
 
-\item{num.clust}{specifies the number of clusters for the computation}
+\item{num.clust}{the number of clusters}
 
-\item{vbleSelec}{specifies the max. number of iterations allowed}
+\item{vbleSelec}{logical: whether variables are selected, i.e. whether the model may treat some variables as irrelevant for the clustering}
 
-\item{crit.varsel}{relates to the number of random sets if clusters is a number and not a set of initial cluster centers}
+\item{crit.varsel}{the information criterion for the model selection: 'AIC', 'BIC' or 'MICL' with variable selection, 'AIC', 'BIC' or 'ICL' without}
 
-\item{initModel}{refers to the algorithm of calculating the kmeans and can be either 'Hartigan-Wong', 'Lloyd', 'Forgy' or 'MacQueen'}
+\item{initModel}{the number of initialisations of the algorithm that maximises the MICL criterion (only used with \code{crit.varsel = 'MICL'})}
 
-\item{nbcores}{is the name of the new object which is created with this function}
+\item{nbcores}{the number of cores the algorithm uses}
 
-\item{nbSmall}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{nbSmall}{the number of small EM algorithms run for the maximum likelihood inference}
 
-\item{iterSmall}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{iterSmall}{the number of iterations of each small EM algorithm}
 
-\item{nbKeep}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{nbKeep}{the number of chains kept for the final EM algorithm}
 
-\item{iterKeep}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{iterKeep}{the maximum number of iterations of each EM algorithm}
 
-\item{tolKeep}{represents the number at which point two successive models are defined to be converged; default is 1e-7}
+\item{tolKeep}{the difference between two successive iterations of the EM algorithm below which it stops}
 
-\item{num.iterations}{the number of iterations for finding SLMA clusters in each respective datasource}
+\item{num.iterations}{how many times the data of the other studies are simulated and added to the study's own data before the final clustering}
 
-\item{initialRun_char_vect}{needs editing}
+\item{initialRun_char_vect}{the cluster summaries of all studies from \code{varSelLcmDS1}, as one comma-separated character string (study by study, column by column)}
 
-\item{colnames_char_vect}{needs editing}
+\item{colnames_char_vect}{the column names of those cluster summaries, as one comma-separated character string}
 
-\item{entries_per_study}{needs editing}
+\item{entries_per_study}{the number of variables times the number of clusters; currently not used}
+}
+\value{
+a list of two: the cluster numbers of the study's own observations, and the fitted model.
 }
 \description{
-Needs editing
+Second step of \code{ds.varSelLcm} with several studies: clusters the study's data again with \code{VarSelCluster} from the VarSelLCM package, after adding data simulated from the cluster summaries of the other studies.
 }
 \details{
-Needs editing
+With several studies, \code{ds.varSelLcm} runs four steps: \code{varSelLcmDS1} clusters each study on its own and returns a summary per cluster; \code{varSelLcmDS2} clusters each study again, together with data simulated from the other studies' summaries, so that the studies find comparable clusters; \code{varSelLcmDS3} returns the summary of these final clusters; and \code{varSelLcmDS4} renumbers the clusters to the numbering the client-side function matched across the studies. The summary that belongs to the study itself is recognised by its means and left out. For every cluster of every other study, numeric variables are drawn from a normal distribution with the cluster's mean and standard deviation, truncated at two standard deviations around the mean and at zero, and factors are filled with the cluster's level counts in random order. This is repeated \code{num.iterations} times; all simulated rows are added to the study's own data before the clustering. The result is assigned to the server-side as \code{cluster_pre} by \code{ds.varSelLcm}; nothing is returned to the client.
+}
+\author{
+Florian Schwarz for the German Institute of Human Nutrition
 }

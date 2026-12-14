@@ -14,7 +14,7 @@
 hclustDS <- function(diss, method){
   
   
-  diss <- eval(parse(text=diss), envir = parent.frame())  
+  diss <- internal_loadServersideObject(diss, permitted.classes = c("dist"))
   
 
   # Computes the hierarchical clustering

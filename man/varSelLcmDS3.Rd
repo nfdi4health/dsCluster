@@ -2,16 +2,22 @@
 % Please edit documentation in R/varSelLcmDS3.R
 \name{varSelLcmDS3}
 \alias{varSelLcmDS3}
-\title{Needs editing}
+\title{Summarises the final clusters of one study}
 \usage{
 varSelLcmDS3(df)
 }
 \arguments{
-\item{df}{is a string character of the data set}
+\item{df}{a character string with the name of the data frame. Continuous variables must be numeric, count variables integer and categorical variables factors. The levels of the factors must be numbers (e.g. 0 and 1).}
+}
+\value{
+a list of seven: (1) a data frame with one row per cluster: the mean (\code{Mean_X_<variable>}) of every numeric variable and, for every level of every factor, the share of the cluster's observations with that level (\code{CAT_X_<variable>_X_<level>}; observations with a missing value are spread over the levels in proportion); (2) the names of the variables the model found irrelevant for the clustering; (3) the discriminative power of each variable; (4) the log-likelihood, (5) AIC, (6) BIC and (7) ICL of the model.
 }
 \description{
-Needs editing
+Third step of \code{ds.varSelLcm} with several studies: returns a summary of each cluster found by \code{varSelLcmDS2}, and the fit of the model.
 }
 \details{
-Needs editing
+With several studies, \code{ds.varSelLcm} runs four steps: \code{varSelLcmDS1} clusters each study on its own and returns a summary per cluster; \code{varSelLcmDS2} clusters each study again, together with data simulated from the other studies' summaries, so that the studies find comparable clusters; \code{varSelLcmDS3} returns the summary of these final clusters; and \code{varSelLcmDS4} renumbers the clusters to the numbering the client-side function matched across the studies. The function reads the server-side object \code{cluster_pre} that \code{varSelLcmDS2} created. The function stops if a cluster, or a level of a factor within a cluster, has between 1 and \code{nfilter.tab} - 1 observations.
+}
+\author{
+Florian Schwarz for the German Institute of Human Nutrition
 }
