@@ -3,7 +3,7 @@ Server-side package for cluster analysis in DataSHIELD.
 
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/FlorianSchw/dsClusterAnalysis/actions/workflows/github-actions.yml/badge.svg)](https://github.com/FlorianSchw/dsClusterAnalysis/actions/workflows/github-actions.yml)
+[![R-CMD-check](https://github.com/nfdi4health/dsClusterAnalysis/actions/workflows/r-cmd-check.yml/badge.svg)](https://github.com/nfdi4health/dsClusterAnalysis/actions/workflows/r-cmd-check.yml)
 [![codecov](https://codecov.io/gh/FlorianSchw/dsClusterAnalysis/graph/badge.svg?token=KA8IWMFANO)](https://codecov.io/gh/FlorianSchw/dsClusterAnalysis)
 <!-- badges: end -->
 
