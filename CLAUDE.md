@@ -34,7 +34,8 @@ keeps its former name until the maintainer renames it. The function names stay a
   yet (decided 2026-12-14: later).
 - **Releases** are real since 2.0.0 (`release-publish.yml`: `dry-run: false`):
   a `dev` -> `main` pull request tags and publishes the next version. The
-  CRAN step after it stays a dry run (see 3.).
+  CRAN step after it stays a dry run (see 3.). **The 1.x versions are not
+  maintained** (maintainer, 2026-12-15): no fixes or releases for them.
 
 ## To do
 
