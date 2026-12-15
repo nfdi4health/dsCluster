@@ -3,16 +3,16 @@
 Server-side package for cluster analysis in DataSHIELD.
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/nfdi4health/dsClusterAnalysis/actions/workflows/r-cmd-check.yml/badge.svg)](https://github.com/nfdi4health/dsClusterAnalysis/actions/workflows/r-cmd-check.yml)
-[![codecov](https://codecov.io/gh/nfdi4health/dsClusterAnalysis/graph/badge.svg)](https://codecov.io/gh/nfdi4health/dsClusterAnalysis)
+[![R-CMD-check](https://github.com/nfdi4health/dsCluster/actions/workflows/r-cmd-check.yml/badge.svg)](https://github.com/nfdi4health/dsCluster/actions/workflows/r-cmd-check.yml)
+[![codecov](https://codecov.io/gh/nfdi4health/dsCluster/graph/badge.svg)](https://codecov.io/gh/nfdi4health/dsCluster)
 <!-- badges: end -->
 
-> **Renamed with release 2.0.0:** the package was called `dsClusterAnalysis` until then (its client `dsClusterAnalysisClient`, now `dsClusterClient`). The function names are unchanged. Release 2.0.0 is a breaking release: the 1.x versions are no longer maintained. The repository keeps its former name until it is renamed, so the links and the install line below still use it.
+> **Renamed with release 2.0.0:** the package was called `dsClusterAnalysis` until then (its client `dsClusterAnalysisClient`, now `dsClusterClient`). The function names are unchanged. Release 2.0.0 is a breaking release: the 1.x versions are no longer maintained. The repository was renamed with it (formerly `nfdi4health/dsClusterAnalysis`); GitHub redirects the former addresses.
 
 ## About DataSHIELD
 
 DataSHIELD is a software package for non-disclosive federated data analysis using a client - server function architecture. For further information, visit https://www.datashield.org. The most comprehensive packages - dsBaseClient and dsBase - can be found at https://github.com/datashield/dsBaseClient and https://github.com/datashield/dsBase, respectively.
-The dsCluster package together with the dsClusterClient package (https://github.com/nfdi4health/dsClusterAnalysisClient) provides additional functionality for DataSHIELD.
+The dsCluster package together with the dsClusterClient package (https://github.com/nfdi4health/dsClusterClient) provides additional functionality for DataSHIELD.
 
 ## What the package offers
 
@@ -38,14 +38,14 @@ The package is installed on the DataSHIELD server (Opal or Armadillo) by its adm
 
 ```r
 install.packages("remotes")
-remotes::install_github("nfdi4health/dsClusterAnalysis")
+remotes::install_github("nfdi4health/dsCluster")
 ```
 
 For trying the functions without a server, the package also works with [DSLite](https://github.com/datashield/DSLite).
 
 ## Help and feedback
 
-Questions, problems and ideas are welcome as [issues](https://github.com/nfdi4health/dsClusterAnalysis/issues).
+Questions, problems and ideas are welcome as [issues](https://github.com/nfdi4health/dsCluster/issues).
 
 ## Acknowledgements
 

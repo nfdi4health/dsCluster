@@ -3,11 +3,11 @@
 ## What this repo is
 
 A DataSHIELD server-side package: functions for cluster analysis. Its counterpart is
-`nfdi4health/dsClusterAnalysisClient`. Moved to `nfdi4health` on 2026-12-14.
+`nfdi4health/dsClusterClient`. Moved to `nfdi4health` on 2026-12-14.
 
 **Renamed (2026-12-15):** the package is `dsCluster` since release 2.0.0, a
 breaking release (until then `dsClusterAnalysis`). The GitHub repository
-keeps its former name until the maintainer renames it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
+was renamed the same day (formerly `nfdi4health/dsClusterAnalysis`); GitHub redirects the former addresses. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
 
 ## How to work here
 
@@ -77,7 +77,7 @@ Cross items out when done instead of deleting them.
 - **Tests:** the functions are tested directly; there is no test through
   DSLite with the client package yet (that is in the client package).
 
-### 2. Release 2.0.0
+### 2. ~~Release 2.0.0~~ (released 2026-12-15)
 
 - **Tag first:** the existing tags carry a `v` (`v1.0.0`), the shared
   release setup uses tags without it. Without a tag `1.0.1` on `main`,
@@ -88,9 +88,8 @@ Cross items out when done instead of deleting them.
   Its commit carries the `BREAKING CHANGE:` footer, which lists what
   changed for users since 1.0.1.
 - The server package is released before the client package.
-- Afterwards the repository is renamed to `dsCluster` (maintainer), and
-  the README (badges, install lines) and the `server:` / owner references
-  follow. The entry in the DataSHIELD package catalogue is the
+- ~~Afterwards the repository is renamed to `dsCluster`~~ (maintainer, 2026-12-15), and
+  the README (badges, install lines) follows. The entry in the DataSHIELD package catalogue is the
   maintainer's.
 
 ### 3. CRAN (a candidate, maintainer 2026-12-14; no date)
