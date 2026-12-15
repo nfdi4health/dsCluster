@@ -1,13 +1,13 @@
-# Project: dsClusterAnalysis (to become dsCluster)
+# Project: dsCluster (until 2.0.0: dsClusterAnalysis)
 
 ## What this repo is
 
 A DataSHIELD server-side package: functions for cluster analysis. Its counterpart is
 `nfdi4health/dsClusterAnalysisClient`. Moved to `nfdi4health` on 2026-12-14.
 
-**Rename (decided 2026-12):** the package becomes `dsCluster` with
-release 2.0.0, a breaking release; the GitHub repository is renamed after
-it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
+**Renamed (2026-12-15):** the package is `dsCluster` since release 2.0.0, a
+breaking release (until then `dsClusterAnalysis`). The GitHub repository
+keeps its former name until the maintainer renames it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
 
 ## How to work here
 
@@ -32,8 +32,9 @@ it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
   repository's Anthropic service account); the implementer runs in a
   private runner repository; the roxygen and test bots are not set up
   yet (decided 2026-12-14: later).
-- **Releases** are dry runs (`release-publish.yml`: `dry-run: true`) until
-  the first real one, 2.0.0.
+- **Releases** are real since 2.0.0 (`release-publish.yml`: `dry-run: false`):
+  a `dev` -> `main` pull request tags and publishes the next version. The
+  CRAN step after it stays a dry run (see 3.).
 
 ## To do
 
@@ -80,10 +81,11 @@ Cross items out when done instead of deleting them.
 - **Tag first:** the existing tags carry a `v` (`v1.0.0`), the shared
   release setup uses tags without it. Without a tag `1.0.1` on `main`,
   semantic-release would start counting from scratch.
-- The breaking pull request: rename the package to `dsCluster`
-  (`DESCRIPTION`, `NAMESPACE`, `.Rproj`, README, tests), with the function
-  names kept, and set `dry-run: false` in
-  `release-publish.yml`. Ask the maintainer before it (breaking).
+- ~~The breaking pull request~~ (2026-12-15; the rename was the maintainer's decision): the
+  package renamed to `dsCluster` (`DESCRIPTION`, `.Rproj`, README, tests;
+  the function names kept) and `dry-run: false` in `release-publish.yml`.
+  Its commit carries the `BREAKING CHANGE:` footer, which lists what
+  changed for users since 1.0.1.
 - The server package is released before the client package.
 - Afterwards the repository is renamed to `dsCluster` (maintainer), and
   the README (badges, install lines) and the `server:` / owner references

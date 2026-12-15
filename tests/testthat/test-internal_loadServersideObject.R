@@ -1,7 +1,7 @@
 # A stand-in for a server-side function: the helper looks the object up in the
 # environment this function is called from, as it does on a DataSHIELD server.
 load_like_a_server_function <- function(x, ...){
-  dsClusterAnalysis:::internal_loadServersideObject(x, ...)
+  dsCluster:::internal_loadServersideObject(x, ...)
 }
 
 test_that("an object is found by its name", {
