@@ -14,7 +14,6 @@
 #' @param iterKeep the maximum number of iterations of each EM algorithm
 #' @param tolKeep the difference between two successive iterations of the EM algorithm below which it stops
 #' @return a vector with the cluster number of each observation.
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import VarSelLCM
 #' @import dplyr
 #' @import dsBase

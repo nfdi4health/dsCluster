@@ -6,7 +6,6 @@
 #' @param df.name is a string character of the data set (either a data.frame or a matrix)
 #' @param method specifies the method for the distance matrix calculation and can be either 'euclidean', 'maximum', 'manhattan', 'canberra', 'binary' or 'minkowski'
 #' @return the object specified by the \code{newobj} argument of \code{ds.dist} or default name \code{dist.newobj}
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @export
 #' 
 

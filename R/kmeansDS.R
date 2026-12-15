@@ -13,7 +13,6 @@
 #' @param trace logical or Integer number tracing information on the progress of the algorithm
 #' @param seed is an integer for setSeed
 #' @return the object specified by the \code{newobj} argument of \code{ds.kmeans} or default name \code{kmeans.newobj}
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @export
 #' 
 

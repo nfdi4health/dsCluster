@@ -23,6 +23,3 @@ This function is similar to the native R function from stats
 The function computes the clusters for a given number of clusters k or height h of the tree, and assigns the new object to the server-side.
 The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{cutree.newobj} by default.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

@@ -50,6 +50,3 @@ Used by \code{ds.varSelLcm} when only one study is analysed: clusters the study'
 \details{
 The cluster numbers are assigned to the server-side under the name given as \code{newobj} in \code{ds.varSelLcm}; nothing is returned to the client. The function stops if a cluster, or a level of a factor within a cluster, has between 1 and \code{nfilter.tab} - 1 observations.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

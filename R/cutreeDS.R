@@ -7,7 +7,6 @@
 #' @param k specifies the number of clusters in which the tree should be cut
 #' @param h specifies the height of a tree at which the tree should be cut
 #' @return the object specified by the \code{newobj} argument of \code{ds.cutree} or default name \code{cutree.newobj}
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @export
 #' 
 
