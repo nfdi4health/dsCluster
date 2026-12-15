@@ -1,4 +1,4 @@
 library(testthat)
-library(dsClusterAnalysis)
+library(dsCluster)
 
-test_check("dsClusterAnalysis")
+test_check("dsCluster")
