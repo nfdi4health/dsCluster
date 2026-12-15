@@ -115,6 +115,10 @@ Before a real submission:
   ubuntu, macOS and windows, with the released R and R-devel (R-devel
   only weekly, by hand and in the release check; macOS with R-devel left
   out: no binaries there). The older R (`oldrel-1`) is no longer checked.
+  macOS only by hand and in the release check (user, 2026-12-15: about
+  a quarter of the macOS jobs got no runner from GitHub, which fails the
+  run); pull requests into `dev` and the weekly run check ubuntu and
+  windows.
 - **`cran-comments.md`** has placeholders for the check results and test
   environments: fill them in from the release check, and check Windows
   with win-builder (`devtools::check_win_devel()`).
