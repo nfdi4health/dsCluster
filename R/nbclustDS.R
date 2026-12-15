@@ -15,7 +15,6 @@
 #' (\code{All.index}), their critical values where the indices have them (\code{All.CriticalValues}) and the
 #' number of clusters each index proposes (\code{Best.nc}). The best partition (\code{Best.partition}) is the
 #' cluster number of every individual and never leaves the server.
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @importFrom NbClust NbClust
 #' @export
 #' 

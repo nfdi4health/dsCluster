@@ -3,11 +3,11 @@
 ## What this repo is
 
 A DataSHIELD server-side package: functions for cluster analysis. Its counterpart is
-`nfdi4health/dsClusterAnalysisClient`. Moved to `nfdi4health` on 2026-12-14.
+`nfdi4health/dsClusterClient`. Moved to `nfdi4health` on 2026-12-14.
 
 **Renamed (2026-12-15):** the package is `dsCluster` since release 2.0.0, a
 breaking release (until then `dsClusterAnalysis`). The GitHub repository
-keeps its former name until the maintainer renames it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
+was renamed the same day (formerly `nfdi4health/dsClusterAnalysis`); GitHub redirects the former addresses. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
 
 ## How to work here
 
@@ -33,9 +33,17 @@ keeps its former name until the maintainer renames it. The function names stay a
   private runner repository; the roxygen and test bots are not set up
   yet (decided 2026-12-14: later).
 - **Releases** are real since 2.0.0 (`release-publish.yml`: `dry-run: false`):
-  a `dev` -> `main` pull request tags and publishes the next version. The
+  a `dev` -> `main` pull request tags and publishes the next version, and
+  `dev` is then moved forward to `main` (job `update-dev`; a pull request
+  into `dev` instead when `dev` got commits meanwhile: merge that one with
+  a merge commit). The
   CRAN step after it stays a dry run (see 3.). **The 1.x versions are not
   maintained** (maintainer, 2026-12-15): no fixes or releases for them.
+- **No authors in the function help** (maintainer, 2026-12-15): functions
+  carry no `@author` line. People are credited in `DESCRIPTION`
+  (`Authors@R`), and who changed what is in the commit history; the
+  lines only went out of date. Don't add them back, in new functions
+  either.
 
 ## To do
 
@@ -77,7 +85,7 @@ Cross items out when done instead of deleting them.
 - **Tests:** the functions are tested directly; there is no test through
   DSLite with the client package yet (that is in the client package).
 
-### 2. Release 2.0.0
+### 2. ~~Release 2.0.0~~ (released 2026-12-15)
 
 - **Tag first:** the existing tags carry a `v` (`v1.0.0`), the shared
   release setup uses tags without it. Without a tag `1.0.1` on `main`,
@@ -88,9 +96,8 @@ Cross items out when done instead of deleting them.
   Its commit carries the `BREAKING CHANGE:` footer, which lists what
   changed for users since 1.0.1.
 - The server package is released before the client package.
-- Afterwards the repository is renamed to `dsCluster` (maintainer), and
-  the README (badges, install lines) and the `server:` / owner references
-  follow. The entry in the DataSHIELD package catalogue is the
+- ~~Afterwards the repository is renamed to `dsCluster`~~ (maintainer, 2026-12-15), and
+  the README (badges, install lines) follows. The entry in the DataSHIELD package catalogue is the
   maintainer's.
 
 ### 3. CRAN (a candidate, maintainer 2026-12-14; no date)
@@ -109,10 +116,16 @@ submission:
 
 Before a real submission:
 
-- **Checked on ubuntu only** (a server package runs on the studies' Linux
-  servers). CRAN checks on Windows and macOS too, and with R-devel: widen
-  `r-cmd-check.yml` and the check in `release-trigger.yml` (`os-list`,
-  `r-version-list`, `as-cran: true`) and get them green first.
+- ~~**Checked on ubuntu only**~~ (changed 2026-12-15, user: as dsAnalysis
+  and dsSupportClient). `r-cmd-check.yml` and the check in
+  `release-trigger.yml` now check the way CRAN does: `as-cran: true` on
+  ubuntu, macOS and windows, with the released R and R-devel (R-devel
+  only weekly, by hand and in the release check; macOS with R-devel left
+  out: no binaries there). The older R (`oldrel-1`) is no longer checked.
+  macOS only by hand and in the release check (user, 2026-12-15: about
+  a quarter of the macOS jobs got no runner from GitHub, which fails the
+  run); pull requests into `dev` and the weekly run check ubuntu and
+  windows.
 - **`cran-comments.md`** has placeholders for the check results and test
   environments: fill them in from the release check, and check Windows
   with win-builder (`devtools::check_win_devel()`).

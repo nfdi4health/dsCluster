@@ -6,7 +6,6 @@
 #' @param final_match_char the study's cluster numbers and the common cluster numbers they are matched to, as one comma-separated character string
 #' @param final_colnames_char the column names of that matching table, as one comma-separated character string
 #' @return a vector with the common cluster number of each observation.
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @export
 #'
 
