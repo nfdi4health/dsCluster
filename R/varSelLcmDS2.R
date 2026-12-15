@@ -246,7 +246,7 @@ varSelLcmDS2 <- function(df, num.clust, vbleSelec, crit.varsel, initModel, nbcor
       
       for (u in 1:length(colnames(df))){
         
-        if(class(df[[u]]) == "integer"){
+        if(inherits(df[[u]], "integer")){
           
           data_extension[[u]] <- as.integer(round(data_extension[[u]]))
           
