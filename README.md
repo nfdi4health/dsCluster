@@ -4,7 +4,7 @@ Server-side package for cluster analysis in DataSHIELD.
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/nfdi4health/dsCluster/actions/workflows/r-cmd-check.yml/badge.svg)](https://github.com/nfdi4health/dsCluster/actions/workflows/r-cmd-check.yml)
-[![codecov](https://codecov.io/gh/nfdi4health/dsCluster/graph/badge.svg)](https://codecov.io/gh/nfdi4health/dsCluster)
+[![codecov](https://codecov.io/gh/nfdi4health/dsCluster/graph/badge.svg)](https://app.codecov.io/gh/nfdi4health/dsCluster)
 <!-- badges: end -->
 
 > **Renamed with release 2.0.0:** the package was called `dsClusterAnalysis` until then (its client `dsClusterAnalysisClient`, now `dsClusterClient`). The function names are unchanged. Release 2.0.0 is a breaking release: the 1.x versions are no longer maintained. The repository was renamed with it (formerly `nfdi4health/dsClusterAnalysis`); GitHub redirects the former addresses.
