@@ -18,7 +18,6 @@
 #' @param colnames_char_vect the column names of those cluster summaries, as one comma-separated character string
 #' @param entries_per_study the number of variables times the number of clusters; currently not used
 #' @return a list of two: the cluster numbers of the study's own observations, and the fitted model.
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import VarSelLCM
 #' @import dplyr
 #' @import truncnorm

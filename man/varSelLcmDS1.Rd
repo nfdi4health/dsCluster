@@ -50,6 +50,3 @@ First step of \code{ds.varSelLcm} with several studies: clusters the study's dat
 \details{
 With several studies, \code{ds.varSelLcm} runs four steps: \code{varSelLcmDS1} clusters each study on its own and returns a summary per cluster; \code{varSelLcmDS2} clusters each study again, together with data simulated from the other studies' summaries, so that the studies find comparable clusters; \code{varSelLcmDS3} returns the summary of these final clusters; and \code{varSelLcmDS4} renumbers the clusters to the numbering the client-side function matched across the studies. The function stops if a cluster, or a level of a factor within a cluster, has between 1 and \code{nfilter.tab} - 1 observations.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

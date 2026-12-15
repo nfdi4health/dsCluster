@@ -38,6 +38,3 @@ This function is similar to the R function 'fviz_dend' from the factoextra packa
 \details{
 The function computes the dendrogram without any labels to prevent any disclosures.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

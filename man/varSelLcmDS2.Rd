@@ -62,6 +62,3 @@ Second step of \code{ds.varSelLcm} with several studies: clusters the study's da
 \details{
 With several studies, \code{ds.varSelLcm} runs four steps: \code{varSelLcmDS1} clusters each study on its own and returns a summary per cluster; \code{varSelLcmDS2} clusters each study again, together with data simulated from the other studies' summaries, so that the studies find comparable clusters; \code{varSelLcmDS3} returns the summary of these final clusters; and \code{varSelLcmDS4} renumbers the clusters to the numbering the client-side function matched across the studies. The summary that belongs to the study itself is recognised by its means and left out. For every cluster of every other study, numeric variables are drawn from a normal distribution with the cluster's mean and standard deviation, truncated at two standard deviations around the mean and at zero, and factors are filled with the cluster's level counts in random order. This is repeated \code{num.iterations} times; all simulated rows are added to the study's own data before the clustering. The result is assigned to the server-side as \code{cluster_pre} by \code{ds.varSelLcm}; nothing is returned to the client.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

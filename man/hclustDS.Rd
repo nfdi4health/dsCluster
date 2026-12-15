@@ -21,6 +21,3 @@ This function is similar to the native R function 'hclust' from stats
 \details{
 The function computes the hierarchical clustering of a dissimilarity structure (type 'dist').
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

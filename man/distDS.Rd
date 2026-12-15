@@ -21,6 +21,3 @@ This function is similar to the native R function from stats
 The function computes the distance matrix of a data set with multiple
 variables.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

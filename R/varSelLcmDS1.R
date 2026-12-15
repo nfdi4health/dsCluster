@@ -14,7 +14,6 @@
 #' @param iterKeep the maximum number of iterations of each EM algorithm
 #' @param tolKeep the difference between two successive iterations of the EM algorithm below which it stops
 #' @return a data frame with one row per cluster: per cluster: the mean (\code{Mean_X_<variable>}) of every numeric variable and its standard deviation (\code{SD_X_<variable>}), the number of observations (\code{Observations}) and, for every level of every factor, the number of observations with that level (\code{CAT_X_<variable>_X_<level>}; observations with a missing value are spread over the levels in proportion).
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import VarSelLCM
 #' @import dplyr
 #' @import dsBase

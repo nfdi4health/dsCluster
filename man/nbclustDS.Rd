@@ -47,6 +47,3 @@ This function is similar to the R function 'NBClust' from the NBClust package
 \details{
 The function uses partitioning methods to find optimal numbers of clusters for a given dataset.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

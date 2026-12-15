@@ -10,7 +10,6 @@
 #' @param show_labels is a logical whether labels are shown in the plot. Always set to FALSE in the server side function 
 #' @param color_labels_by_k is a logical value which colors the branches by group when k is not NULL
 #' @return a ggplot2 object with the dendrogram, without labels
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @importFrom factoextra fviz_dend
 #' @export
 #' 

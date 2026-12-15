@@ -33,6 +33,3 @@ k-means clustering of a data set (type 'data.frame' or 'matrix').
 The function creates a new object on the server-side, which is of class 'kmeans'.
 The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{kmeans.newobj} by default.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}
