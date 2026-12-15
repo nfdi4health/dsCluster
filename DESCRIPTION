@@ -1,10 +1,10 @@
-Package: dsClusterAnalysis
+Package: dsCluster
 Type: Package
 Authors@R: 
     person("Florian", "Schwarz", email = "Florian.Schwarz@dife.de", role = c("aut", "cre"))
 Version: 1.0.1
 License: GPL-3
-Title: DataSHIELD server side functions for the dsClusterAnalysis package
+Title: DataSHIELD server side functions for cluster analysis
 Description: Server side functions to perform non-disclosive cluster analysis with DataSHIELD.
 Depends: 
   R(>= 4.1.0)
